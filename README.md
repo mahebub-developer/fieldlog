@@ -2,6 +2,10 @@
 
 A two-screen Flutter app for logging shop visits during a route. The agent can save a visit in airplane mode, close the app and return to the same pending visit.
 
+[Watch the offline visit sync automatically (9-second recording)](reconnect.mp4)
+
+On a Pixel 6 Android emulator I saved Maple Market in airplane mode, force-stopped the app and reopened it. The note and outcome survived. The clip shows the pending visit changing to synced when connectivity returned. The count stayed at one.
+
 ## Run
 
 With Flutter installed (developed with Flutter 3.47.9), start an Android emulator or connect a phone. From the repository root run
@@ -39,4 +43,3 @@ Run `flutter test` for retry across queue recreation, overlapping requests and d
 For a real deployment I would replace the local receipt with an authenticated API using a client-generated UUID as the idempotency key. Device-local integer IDs can collide across agents. I would also back off repeated failures to save battery.
 
 Built with Codex. I prioritized offline persistence and retry tests over photo capture.
-
